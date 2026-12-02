@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Calcula">
+  <rect width="128" height="128" rx="24" fill="#1c1c1c"/>
+  <rect x="14" y="14" width="100" height="48" rx="10" fill="#b7c9b0" stroke="#8ea586" stroke-width="3"/>
+  <text x="104" y="48" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="28" font-weight="700" fill="#1a1a1a">42,</text>
+  <g fill="#4a4a4a">
+    <rect x="18" y="74" width="20" height="16" rx="4"/>
+    <rect x="44" y="74" width="20" height="16" rx="4"/>
+    <rect x="70" y="74" width="20" height="16" rx="4"/>
+    <rect x="96" y="74" width="14" height="16" rx="4" fill="#d32f2f"/>
+    <rect x="18" y="98" width="46" height="16" rx="4"/>
+    <rect x="70" y="98" width="20" height="16" rx="4"/>
+    <rect x="96" y="98" width="14" height="16" rx="4" fill="#575757"/>
+  </g>
+</svg>

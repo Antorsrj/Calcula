@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Calcula
+GenericName=Calculadora RPN
+Comment=Calculadora científica RPN para Linux
+Exec=calcula
+Icon=dev.calcula.Calcula
+Terminal=false
+Categories=Utility;Calculator;
+Keywords=calculator;rpn;científica;pilha;
+StartupNotify=true
+StartupWMClass=calcula

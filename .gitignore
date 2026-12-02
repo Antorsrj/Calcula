@@ -1,0 +1,3 @@
+/target
+# PNGs gerados por `make icons`; o SVG fonte fica versionado.
+/assets/icons/

@@ -1,0 +1,16 @@
+[package]
+name = "calcula"
+version = "0.1.0"
+edition = "2021"
+description = "Calculadora científica RPN para Linux"
+license = "MIT"
+readme = "README.md"
+keywords = ["calculator", "rpn", "gtk"]
+categories = ["science", "gui"]
+
+[[bin]]
+name = "calcula"
+path = "src/main.rs"
+
+[dependencies]
+gtk4 = "0.9"
