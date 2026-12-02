@@ -1,88 +1,90 @@
 # Calcula
 
-Calculadora científica **RPN** para Linux (GTK4). Visor da pilha à esquerda, teclado recolhível à direita com abas Básico, Científico e Conversão.
+Scientific **RPN** calculator for Linux (GTK4). Stack display on the left, collapsible keypad on the right with Basic, Scientific, and Conversion tabs.
 
-## Requisitos
+> Versão em português: [README.pt-BR.md](README.pt-BR.md)
 
-- Rust estável (`rustup`)
-- GTK 4 (no Arch/CachyOS: `gtk4`)
+## Requirements
 
-## Rodar a partir do código
+- Stable Rust (`rustup`)
+- GTK 4 (on Arch/CachyOS: `gtk4`)
+
+## Run from source
 
 ```bash
 ./calcula.sh
-# ou
+# or
 cargo run
 ```
 
-Se o proxy do `rustup` falhar no ambiente, use o toolchain direto:
+If the `rustup` proxy fails in your environment, point PATH at the toolchain directly:
 
 ```bash
 export PATH="$HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$PATH"
 cargo run
 ```
 
-Há **uma instância** por sessão (`dev.calcula.Calcula`): uma segunda execução só traz a janela existente para frente.
+The app is **single-instance** (`dev.calcula.Calcula`): a second launch only raises the existing window.
 
-## Instalar no usuário
+## Install (user-local)
 
 ```bash
 make install
 ```
 
-Instala em `~/.local` (binário, `.desktop` e ícone). Depois:
+Installs into `~/.local` (binary, `.desktop` entry, and icon). Then:
 
 ```bash
 calcula
 ```
 
-Remover:
+Remove with:
 
 ```bash
 make uninstall
 ```
 
-Outras opções:
+Other options:
 
 ```bash
 cargo install --path .
-# ou só o release local
+# or a local release binary
 cargo build --release && ./target/release/calcula
 ```
 
-## Uso RPN
+## RPN usage
 
-A pilha cresce para cima; **X** é o topo. Digite um número e pressione **ENTER** para empurrá-lo. Operadores binários consomem Y e X e devolvem o resultado em X.
+The stack grows upward; **X** is the top. Type a number and press **ENTER** to push it. Binary operators take Y and X and leave the result in X.
 
-Exemplo: `3 ENTER 4 +` → `7`.
+Example: `3 ENTER 4 +` → `7`.
 
-A vírgula é o separador decimal. Inteiros aparecem com vírgula final (`5,`), como em calculadoras RPN clássicas.
+Comma is the decimal separator. Integers are shown with a trailing comma (`5,`), as on classic RPN calculators.
 
-### Abas
+### Tabs
 
-| Aba | Conteúdo |
+| Tab | Contents |
 |-----|----------|
-| **Básico** | Quatro operações, %, Δ%, raiz, potências, pilha, memória, UNDO |
-| **Científico** | Trig, hiperbólicas, logs, fatorial, nCr/nPr, MOD, STO/RCL, … |
-| **Conversão** | Unidades + constantes físicas (clique para empurrar na pilha) |
+| **Basic** | Four operations, %, Δ%, roots, powers, stack ops, memory, UNDO |
+| **Scientific** | Trig, hyperbolics, logs, factorial, nCr/nPr, MOD, STO/RCL, … |
+| **Conversion** | Units + physical constants (click to push onto the stack) |
 
-O botão **⟩** / **⟨** (ou **Ctrl+0**) recolhe o teclado e deixa só o visor.
+The **⟩** / **⟨** button (or **Ctrl+0**) collapses the keypad so only the display remains.
 
-### Pilha com o mouse
+### Stack with the mouse
 
-- Clique esquerdo num nível → copia para X  
-- Clique direito → Copiar, Mover para X, Trocar com X, Apagar  
+- Left-click a level → copy it to X  
+- Right-click → Copy, Move to X, Swap with X, Delete  
 
-### Atalhos de teclado
+### Keyboard shortcuts
 
-| Tecla | Ação |
-|-------|------|
-| `0`–`9`, teclado numérico | Dígitos |
+| Key | Action |
+|-----|--------|
+| `0`–`9`, numeric keypad | Digits |
 | `,` `.` | Decimal |
 | `Enter` | ENTER |
-| `+` `-` `*` `/` | Operações |
-| `Backspace` | Apaga dígito / limpa entrada |
-| `Esc` | Limpa a entrada |
+| `+` `-` `*` `/` | Arithmetic |
+| `Backspace` | Delete digit / clear entry |
+| `Esc` | Clear entry |
 | `Delete` | DROP |
 | `^` | yˣ |
 | `!` | n! |
@@ -100,23 +102,23 @@ O botão **⟩** / **⟨** (ou **Ctrl+0**) recolhe o teclado e deixa só o visor
 | `U` | UNDO |
 | `A` | ANS |
 | `M` | MOD |
-| `D` | Cicla DEG/RAD/GRAD |
-| `F` | Cicla ALL/FIX/SCI/ENG |
-| `Ctrl+C` / `Ctrl+V` | Copiar / colar X |
+| `D` | Cycle DEG/RAD/GRAD |
+| `F` | Cycle ALL/FIX/SCI/ENG |
+| `Ctrl+C` / `Ctrl+V` | Copy / paste X |
 | `Ctrl+Z` | UNDO |
-| `Ctrl+Backspace` | CLS (limpa a pilha) |
-| `Ctrl+1` `2` `3` | Aba Básico / Científico / Conversão |
-| `Ctrl+0` | Recolhe ou mostra o teclado |
+| `Ctrl+Backspace` | CLS (clear stack) |
+| `Ctrl+1` `2` `3` | Basic / Scientific / Conversion tab |
+| `Ctrl+0` | Collapse or show the keypad |
 
-Preferências (aba, painel recolhido, tamanho da janela) ficam em `~/.config/calcula/settings.ini`.
+Preferences (tab, collapsed panel, window size) are stored in `~/.config/calcula/settings.ini`.
 
-## Testes
+## Tests
 
 ```bash
 cargo test
 make test
 ```
 
-## Licença
+## License
 
 MIT
